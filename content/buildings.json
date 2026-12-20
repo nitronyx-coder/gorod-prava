@@ -1,0 +1,11 @@
+[
+  { "id": "library", "name": "Кітапхана", "sign": "КІТАПХАНА", "x": 2, "y": 18, "tw": 8, "roofRows": 3, "wallRows": 3, "wall": "brown_light", "door": 2, "doors": 1, "path": [5, 18, 2, 4] },
+  { "id": "akimat", "name": "Әкімдік", "sign": "ӘКІМДІК", "x": 12, "y": 18, "tw": 10, "roofRows": 3, "wallRows": 3, "wall": "blue", "door": 1, "doors": 2, "path": [16, 18, 2, 4] },
+  { "id": "court", "name": "Сот", "sign": "СОТ", "x": 38, "y": 18, "tw": 12, "roofRows": 4, "wallRows": 3, "wall": "red", "door": 5, "doors": 2, "path": [43, 18, 2, 4] },
+  { "id": "police", "name": "Құқық қорғау орталығы", "sign": "ҚҰҚЫҚ ҚОРҒАУ ОРТАЛЫҒЫ", "x": 52, "y": 18, "tw": 10, "roofRows": 3, "wallRows": 3, "wall": "grey", "door": 1, "doors": 1, "path": [56, 18, 2, 4] },
+  { "id": "home", "name": "Үй", "sign": "ҮЙ", "x": 2, "y": 34, "tw": 6, "roofRows": 3, "wallRows": 3, "wall": "green_light", "door": 3, "doors": 1, "path": [4, 34, 2, 3] },
+  { "id": "notary", "name": "Нотариат", "sign": "НОТАРИАТ", "x": 10, "y": 34, "tw": 6, "roofRows": 3, "wallRows": 3, "wall": "teal", "door": 3, "doors": 1, "path": [12, 34, 2, 3] },
+  { "id": "bank", "name": "Банк", "sign": "БАНК", "x": 18, "y": 34, "tw": 8, "roofRows": 3, "wallRows": 3, "wall": "yellow", "door": 4, "doors": 1, "path": [21, 34, 2, 3] },
+  { "id": "zags", "name": "АХАТ", "sign": "АХАТ", "x": 41, "y": 34, "tw": 6, "roofRows": 3, "wallRows": 3, "wall": "pink", "door": 6, "doors": 1, "path": [43, 34, 2, 3] },
+  { "id": "factory", "name": "Кәсіпорын", "sign": "КӘСІПОРЫН", "x": 49, "y": 34, "tw": 8, "roofRows": 3, "wallRows": 3, "wall": "brown", "door": 2, "doors": 1, "path": [52, 34, 2, 3] }
+]

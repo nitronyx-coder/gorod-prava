@@ -1,0 +1,112 @@
+{
+  "library": {
+    "title": "Кітапхана", "fw": 10, "fh": 6, "floor": "woodBrown", "wall": "brown_light", "exitDoor": 2,
+    "items": [
+      { "s": "shelfA", "x": 17, "y": 20 }, { "s": "shelfA", "x": 35, "y": 20 }, { "s": "shelfA", "x": 53, "y": 20 },
+      { "s": "shelfA", "x": 107, "y": 20 }, { "s": "shelfA", "x": 125, "y": 20 }, { "s": "shelfA", "x": 143, "y": 20 },
+      { "s": "ladder", "x": 80, "y": 22, "solid": false },
+      { "s": "deskO", "x": 112, "y": 62 }, { "s": "chairBlue", "x": 96, "y": 80 },
+      { "s": "sofaGreen", "x": 32, "y": 90 }, { "s": "sofaRed", "x": 128, "y": 90 }
+    ],
+    "triggers": [{ "type": "stairs", "to": "library2", "x": 80, "y": 4, "w": 24, "h": 16, "dir": "up", "arrive": { "x": 80, "y": 34 } }],
+    "npc": { "x": 112, "y": 52 }
+  },
+  "library2": {
+    "title": "Кітапхана, 2-қабат", "fw": 10, "fh": 6, "floor": "woodBrown", "wall": "brown_light", "exitDoor": 2, "noExit": true,
+    "items": [
+      { "s": "shelfA", "x": 17, "y": 20 }, { "s": "shelfA", "x": 35, "y": 20 }, { "s": "shelfA", "x": 53, "y": 20 },
+      { "s": "shelfA", "x": 107, "y": 20 }, { "s": "shelfA", "x": 125, "y": 20 }, { "s": "shelfA", "x": 143, "y": 20 },
+      { "s": "ladder", "x": 80, "y": 22, "solid": false },
+      { "s": "deskO", "x": 48, "y": 64 }, { "s": "deskO", "x": 112, "y": 64 }, { "s": "chairBlue", "x": 80, "y": 80 }
+    ],
+    "triggers": [{ "type": "stairs", "to": "library", "x": 80, "y": 4, "w": 24, "h": 16, "dir": "up", "arrive": { "x": 80, "y": 34 } }],
+    "npc": { "x": 112, "y": 54 }
+  },
+  "akimat": {
+    "title": "Әкімдік", "fw": 10, "fh": 6, "floor": "woodWine", "wall": "blue", "exitDoor": 1,
+    "items": [
+      { "s": "shelfA", "x": 17, "y": 20 }, { "s": "shelfA", "x": 35, "y": 20 }, { "s": "shelfB", "x": 125, "y": 20 }, { "s": "shelfB", "x": 143, "y": 20 },
+      { "s": "ladder", "x": 80, "y": 22, "solid": false },
+      { "s": "deskW", "x": 40, "y": 64 }, { "s": "deskO", "x": 120, "y": 62 }, { "s": "chairBlue", "x": 60, "y": 80 },
+      { "s": "sofaBlue", "x": 128, "y": 90 }
+    ],
+    "triggers": [{ "type": "stairs", "to": "akimat2", "x": 80, "y": 4, "w": 24, "h": 16, "dir": "up", "arrive": { "x": 80, "y": 34 } }],
+    "npc": { "x": 120, "y": 52 }
+  },
+  "akimat2": {
+    "title": "Әкімдік, 2-қабат", "fw": 10, "fh": 6, "floor": "woodWine", "wall": "blue", "exitDoor": 1, "noExit": true,
+    "items": [
+      { "s": "shelfA", "x": 17, "y": 20 }, { "s": "shelfA", "x": 35, "y": 20 }, { "s": "shelfA", "x": 53, "y": 20 },
+      { "s": "shelfB", "x": 107, "y": 20 }, { "s": "shelfB", "x": 125, "y": 20 }, { "s": "shelfB", "x": 143, "y": 20 },
+      { "s": "ladder", "x": 80, "y": 22, "solid": false },
+      { "s": "deskW", "x": 48, "y": 64 }, { "s": "deskW", "x": 112, "y": 64 }, { "s": "chairBlue", "x": 80, "y": 80 }
+    ],
+    "triggers": [{ "type": "stairs", "to": "akimat", "x": 80, "y": 4, "w": 24, "h": 16, "dir": "up", "arrive": { "x": 80, "y": 34 } }],
+    "npc": { "x": 112, "y": 54 }
+  },
+  "court": {
+    "title": "Сот", "fw": 12, "fh": 7, "floor": "checkGrey", "wall": "red", "exitDoor": 5,
+    "items": [
+      { "s": "shelfA", "x": 20, "y": 20 }, { "s": "shelfA", "x": 38, "y": 20 }, { "s": "shelfA", "x": 154, "y": 20 }, { "s": "shelfA", "x": 172, "y": 20 },
+      { "s": "deskW", "x": 64, "y": 52 }, { "s": "deskW", "x": 96, "y": 52 }, { "s": "deskW", "x": 128, "y": 52 },
+      { "s": "sofaGrey", "x": 44, "y": 86 }, { "s": "sofaGrey", "x": 148, "y": 86 },
+      { "s": "sofaGrey", "x": 44, "y": 106 }, { "s": "sofaGrey", "x": 148, "y": 106 }
+    ],
+    "npc": { "x": 96, "y": 42 }
+  },
+  "police": {
+    "title": "Құқық қорғау орталығы", "fw": 9, "fh": 6, "floor": "woodDark", "wall": "grey", "exitDoor": 1,
+    "items": [
+      { "s": "cabinetA", "x": 20, "y": 18 }, { "s": "cabinetA", "x": 38, "y": 18 }, { "s": "wardrobe", "x": 62, "y": 20 }, { "s": "wardrobe", "x": 80, "y": 20 },
+      { "s": "cabinetB", "x": 124, "y": 18 },
+      { "s": "deskW", "x": 40, "y": 62 }, { "s": "monitor", "x": 40, "y": 57, "z": 8, "solid": false }, { "s": "deskW", "x": 104, "y": 62 },
+      { "s": "sofaGrey", "x": 28, "y": 90 }, { "s": "sofaGrey", "x": 116, "y": 90 }
+    ],
+    "npc": { "x": 104, "y": 52 }
+  },
+  "notary": {
+    "title": "Нотариат", "fw": 8, "fh": 6, "floor": "woodDark", "wall": "teal", "exitDoor": 3,
+    "items": [
+      { "s": "shelfA", "x": 17, "y": 20 }, { "s": "shelfA", "x": 35, "y": 20 }, { "s": "shelfA", "x": 53, "y": 20 },
+      { "s": "shelfA", "x": 75, "y": 20 }, { "s": "shelfA", "x": 93, "y": 20 }, { "s": "shelfA", "x": 111, "y": 20 },
+      { "s": "deskW", "x": 64, "y": 62 }, { "s": "chest", "x": 108, "y": 80 },
+      { "s": "sofaGrey", "x": 28, "y": 90 }
+    ],
+    "npc": { "x": 64, "y": 52 }
+  },
+  "bank": {
+    "title": "Банк", "fw": 9, "fh": 6, "floor": "woodOrange", "wall": "yellow", "exitDoor": 4,
+    "items": [
+      { "s": "wardrobe", "x": 20, "y": 20 }, { "s": "wardrobe", "x": 38, "y": 20 }, { "s": "chest", "x": 124, "y": 20 },
+      { "s": "deskO", "x": 32, "y": 60 }, { "s": "monitor", "x": 32, "y": 55, "z": 8, "solid": false },
+      { "s": "deskO", "x": 72, "y": 62 }, { "s": "deskO", "x": 112, "y": 60 }, { "s": "monitor", "x": 112, "y": 55, "z": 8, "solid": false },
+      { "s": "sofaOrange", "x": 28, "y": 90 }, { "s": "sofaOrange", "x": 116, "y": 90 }
+    ],
+    "npc": { "x": 72, "y": 52 }
+  },
+  "zags": {
+    "title": "АХАТ", "fw": 8, "fh": 6, "floor": "pinkCheck", "wall": "pink", "exitDoor": 6,
+    "items": [
+      { "s": "shelfA", "x": 20, "y": 20 }, { "s": "shelfA", "x": 38, "y": 20 }, { "s": "shelfA", "x": 90, "y": 20 }, { "s": "shelfA", "x": 108, "y": 20 },
+      { "s": "deskW", "x": 64, "y": 62 },
+      { "s": "sofaPurple", "x": 26, "y": 88 }, { "s": "sofaRed", "x": 102, "y": 88 }
+    ],
+    "npc": { "x": 64, "y": 52 }
+  },
+  "factory": {
+    "title": "Кәсіпорын", "fw": 10, "fh": 6, "floor": "checkGrey", "wall": "brown", "exitDoor": 2,
+    "items": [
+      { "s": "wardrobe", "x": 20, "y": 20 }, { "s": "wardrobe", "x": 38, "y": 20 }, { "s": "cabinetB", "x": 124, "y": 18 }, { "s": "cabinetB", "x": 142, "y": 18 },
+      { "s": "tableTallO", "x": 28, "y": 66 }, { "s": "tableTallO", "x": 132, "y": 66 },
+      { "s": "deskO", "x": 80, "y": 62 }, { "s": "chest", "x": 56, "y": 84 }
+    ],
+    "npc": { "x": 80, "y": 52 }
+  },
+  "home": {
+    "title": "Үй", "fw": 7, "fh": 5, "floor": "woodOrange", "wall": "green_light", "exitDoor": 3,
+    "items": [
+      { "s": "bedGreen", "x": 24, "y": 34 }, { "s": "wardrobe", "x": 62, "y": 20 }, { "s": "chest", "x": 90, "y": 16 },
+      { "s": "sofaBlue", "x": 94, "y": 72 }
+    ]
+  }
+}
