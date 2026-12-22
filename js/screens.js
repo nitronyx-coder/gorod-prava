@@ -345,3 +345,85 @@ export function drawFinal(ctx, view, G, now) {
 }
 
 export { hit };
+
+// ------------------------------------------------------------------------------------
+// Базар: за ақша покупаем беделі, дастархан и «Кітап кеңесі»
+export function drawShop(ctx, view, G, shop, now) {
+  const S = G.story.shop;
+  const L = { rows: [], close: null };
+  ctx.fillStyle = PAL.ink;
+  ctx.fillRect(0, 0, view.lw, view.lh);
+  panel(ctx, 2, 2, view.lw - 4, view.lh - 4, PAL.ink, PAL.gold);
+  const x0 = 10, W = view.lw - 20;
+  const bh = Math.max(touchMin(view), 24);
+  let y = 10;
+  const tw = bitmapFont.measureScaled(S.title.toUpperCase(), 1);
+  bitmapFont.drawScaled(ctx, S.title.toUpperCase(), Math.round((view.lw - tw) / 2), y, PAL.gold, PAL.brown, 1);
+  y += bitmapFont.cellH + 8;
+  drawText(ctx, S.money.replace('{n}', G.aksha) + ' · Бедел ' + G.bedel + '/10', view.lw / 2, y, { size: 10, bold: true, color: PAL.cream, align: 'center' });
+  y += 16;
+  const bottom = view.lh - 8 - bh - 6;
+  const rowH = Math.max(34, Math.min(50, Math.floor((bottom - y - 4 * 4) / S.items.length)));
+  for (const it of S.items) {
+    const r = { x: x0, y, w: W, h: rowH };
+    const full = (it.id === 'tea' || it.id === 'meal') && G.bedel >= 10;
+    const can = G.aksha >= it.price && !full;
+    panel(ctx, r.x, r.y, r.w, r.h, can ? '#4a4f7a' : '#33375a', can ? PAL.gold : PAL.panelLight);
+    drawText(ctx, it.name, r.x + 6, r.y + 4, { size: 11, bold: true, color: can ? PAL.cream : PAL.panelLight });
+    drawText(ctx, it.price + ' ақша', r.x + r.w - 6, r.y + 4, { size: 11, bold: true, color: can ? PAL.gold : PAL.panelLight, align: 'right' });
+    setFont(ctx, 9, false);
+    const lines = wrapText(ctx, it.desc + (it.id === 'hint' ? ' · ' + S.owned.replace('{n}', G.inv.hint || 0) : ''), r.w - 12);
+    lines.slice(0, 2).forEach((ln, i) => drawText(ctx, ln, r.x + 6, r.y + 19 + i * 11, { size: 9, color: PAL.orange }));
+    L.rows.push({ id: it.id, rect: r });
+    y += rowH + 4;
+  }
+  L.close = { x: x0, y: view.lh - 8 - bh, w: W, h: bh };
+  drawButton(ctx, L.close, false, PAL.cream);
+  drawText(ctx, S.close, L.close.x + L.close.w / 2, L.close.y + Math.round((bh - 12) / 2) - 1, { size: 11, bold: true, color: PAL.ink, align: 'center' });
+  return L;
+}
+// ------------------------------------------------------------------------------------
+// Кинематографичное вступление: плавная смена кадров над городом, печатающийся текст, точки-прогресс, «Өткізу ›»
+export function drawIntro(ctx, view, G, slide, shown, i, n, now) {
+  const L = { skip: null };
+  const { lw, lh } = view;
+  const bandH = Math.round(lh * 0.62);
+  for (let k = 0; k < 12; k++) {                       // ступенчатый градиент снизу
+    ctx.fillStyle = `rgba(20,22,40,${(0.04 + k * 0.07).toFixed(3)})`;
+    const y0 = lh - bandH + Math.round(bandH * k / 12), y1 = lh - bandH + Math.round(bandH * (k + 1) / 12); ctx.fillRect(0, y0, lw, y1 - y0);
+  }
+  ctx.fillStyle = 'rgba(20,22,40,0.5)';
+  ctx.fillRect(0, 0, lw, 3);
+  const W = lw - 24;
+  setFont(ctx, 10, false);
+  const body = wrapText(ctx, slide.text, W);
+  const lhn = 13;
+  const dotsY = lh - 12;
+  const bodyY = dotsY - 10 - body.length * lhn;
+  const titleY = bodyY - 22;
+  const kickY = titleY - 13;
+  drawText(ctx, slide.kicker.toUpperCase(), lw / 2, kickY, { size: 9, bold: true, color: PAL.orange, align: 'center' });
+  const tw = bitmapFont.measureScaled(slide.title.toUpperCase(), lw >= 300 ? 2 : 1);
+  const sc = bitmapFont.measureScaled(slide.title.toUpperCase(), 2) <= W ? 2 : 1;
+  bitmapFont.drawScaled(ctx, slide.title.toUpperCase(), Math.round((lw - bitmapFont.measureScaled(slide.title.toUpperCase(), sc)) / 2), titleY, PAL.gold, PAL.brown, sc);
+  let left = shown;
+  body.forEach((ln, k) => {
+    const part = ln.slice(0, Math.max(0, Math.min(ln.length, left)));
+    left -= ln.length + 1;
+    if (part) drawText(ctx, part, lw / 2, bodyY + k * lhn, { size: 10, color: PAL.cream, align: 'center' });
+  });
+  for (let d = 0; d < n; d++) {                          // точки прогресса
+    ctx.fillStyle = d === i ? PAL.gold : 'rgba(255,241,214,0.4)';
+    ctx.fillRect(Math.round(lw / 2 - (n * 8) / 2) + d * 8, dotsY, d === i ? 5 : 3, 3);
+  }
+  // автор (как в примере: подпись проекта в углу) и кнопка пропуска
+  const cred = G.story.ui.credit + ': МОЛДАБЕК АМИР';
+  const cw = bitmapFont.measure(cred) + 8;
+  panel(ctx, 4, 4, cw, 14, 'rgba(42,47,74,0.85)', PAL.panelLight);
+  bitmapFont.draw(ctx, cred, 8, 6, PAL.cream, PAL.ink);
+  const bh = Math.max(touchMin(view), 20);
+  L.skip = { x: lw - 64, y: 4, w: 60, h: bh };
+  drawButton(ctx, L.skip, false, PAL.cream);
+  drawText(ctx, G.story.ui.skip, L.skip.x + L.skip.w / 2, L.skip.y + Math.round((bh - 12) / 2) - 1, { size: 10, bold: true, color: PAL.ink, align: 'center' });
+  return L;
+}

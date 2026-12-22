@@ -43,7 +43,41 @@ export class Game {
     this.mist = {};             // id вопроса → сколько раз ошибся (для итогового списка тем)
     this.final = null;          // { qids, pos, correct, done }
     this.rev = 0;               // счётчик изменений — для сохранения
+    this.inv = { hint: 0 };     // купленные предметы
+    this.seen = {};             // id блока → игрок уже услышал дозу сюжета (улику); 'epilogue' — эпилог
   }
+
+  /** Покупка в дневном базаре: 'ok' | 'poor' | 'full' | 'none'. */
+  buy(id) {
+    const it = ((this.story && this.story.shop && this.story.shop.items) || []).find(x => x.id === id);
+    if (!it) return 'none';
+    if (this.aksha < it.price) return 'poor';
+    if ((id === 'tea' || id === 'meal') && this.bedel >= 10) return 'full';
+    this.aksha -= it.price;
+    if (id === 'tea') this.bedel = Math.min(10, this.bedel + 1);
+    else if (id === 'meal') this.bedel = 10;
+    else if (id === 'hint') this.inv.hint = (this.inv.hint || 0) + 1;
+    this.rev++;
+    return 'ok';
+  }
+
+  /** Потратить предмет (кеңес): true, если был. */
+  useItem(id) {
+    if (!(this.inv[id] > 0)) return false;
+    this.inv[id]--; this.rev++;
+    return true;
+  }
+
+  /** Отметить сюжетную реплику показанной. */
+  markSeen(key) { if (!this.seen[key]) { this.seen[key] = 1; this.rev++; } }
+
+  /** Сколько улик найдено (пройденные блоки без финала). */
+  cluesFound() {
+    let n = 0;
+    for (let i = 0; i < this.blocks.length; i++) if (!this.blocks[i].final && this.passed(i)) n++;
+    return n;
+  }
+  cluesTotal() { return this.blocks.filter(b => !b.final).length; }
 
   // ---------- блоки ----------
   questionsOf(i) { return this.byBlock[this.blocks[i].id] || []; }
@@ -270,7 +304,7 @@ export class Game {
 
   // ---------- сохранение ----------
   toJSON() {
-    return { bedel: this.bedel, aksha: this.aksha, xp: this.xp, ans: this.ans, mist: this.mist, final: this.final };
+    return { bedel: this.bedel, aksha: this.aksha, xp: this.xp, ans: this.ans, mist: this.mist, final: this.final, seen: this.seen, inv: this.inv };
   }
 
   fromJSON(d) {
@@ -287,6 +321,9 @@ export class Game {
     if (d.mist && typeof d.mist === 'object') {
       for (const [k, v] of Object.entries(d.mist)) if (this.qs.has(k) && Number.isFinite(v) && v > 0) this.mist[k] = v;
     }
+    this.inv = { hint: num(d.inv && d.inv.hint, 0, 99, 0) };
+    this.seen = {};
+    if (d.seen && typeof d.seen === 'object') for (const k of Object.keys(d.seen)) if (d.seen[k]) this.seen[String(k).slice(0, 16)] = 1;
     const f = d.final;
     if (f && Array.isArray(f.qids) && f.qids.every(id => this.qs.has(id))) {
       this.final = { qids: f.qids, pos: num(f.pos, 0, f.qids.length, 0), correct: num(f.correct, 0, f.qids.length, 0), done: !!f.done };

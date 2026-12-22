@@ -360,13 +360,13 @@ export function drawGoalArrow(ctx, view, gx, gy) {
 }
 
 /** Диалоговое окно с печатающимся текстом. Возвращает true, когда текст показан целиком. */
-export function drawDialog(ctx, view, dlg, now) {
+export function drawDialog(ctx, view, dlg, now, voice = null) {
   const w = view.lw - 12, pad = 7, size = 10, lh = 13;
   setFont(ctx, size, false);
   const lines = wrapText(ctx, dlg.text, w - pad * 2);
   const h = lines.length * lh + pad * 2 + 4;
   const x = 6, y = view.lh - h - 8;
-  const shown = Math.floor((now - dlg.t0) / 26);
+  const shown = Math.floor((now - dlg.t0) / (dlg.rate || 26));
   const total = dlg.text.length;
   panel(ctx, x, y, w, h, PAL.ink, PAL.orange);
   // табличка с именем
@@ -374,6 +374,14 @@ export function drawDialog(ctx, view, dlg, now) {
   panel(ctx, x + 6, y - 14, nameW, 18, PAL.gold, PAL.ink);
   drawText(ctx, dlg.name, x + 12, y - 11, { size: 10, bold: true, color: PAL.ink });
   if (dlg.role) drawText(ctx, dlg.role, x + 12, y + 7, { size: 8, color: PAL.orange });
+  // кнопка чтения вслух (есть, только если на устройстве найден казахский голос)
+  dlg._vbtn = null;
+  if (voice) {
+    const r = { x: x + w - 26, y: y - 17, w: 22, h: 16 };
+    drawButton(ctx, r, false, voice.on ? PAL.gold : PAL.cream);
+    drawIcon(ctx, voice.on ? ICON_SOUND : ICON_MUTE, r.x + 6, r.y + 4, PAL.ink);
+    dlg._vbtn = r;
+  }
   const top = dlg.role ? y + 17 : y + pad;
   let n = shown;
   setFont(ctx, size, false);

@@ -31,9 +31,10 @@ export class Quiz {
 
   /** opts: { q, title, index, total, onSubmit(correct, sel) → info, onNext(), onClose(), onDeny() } */
   open(opts) {
-    Object.assign(this, { onSubmit: null, onNext: null, onClose: null, onDeny: null, index: 0, total: 0 }, opts);
+    Object.assign(this, { onSubmit: null, onNext: null, onClose: null, onDeny: null, onVoice: null, index: 0, total: 0, hintRef: null }, opts);
     this.active = true;
     this.phase = 'ask';
+    if (this.onVoice) this.onVoice('q-' + this.q.id);          // озвучка вопроса
     this.info = null;
     this.correct = false;
     this.fx = null;
@@ -86,6 +87,7 @@ export class Quiz {
     this.info = this.onSubmit ? this.onSubmit(this.correct, selOrig) : null;
     this.fx = { t0: now ?? performance.now(), ok: this.correct };
     this.cache = null;
+    if (this.onVoice) this.onVoice('why-' + q.id);             // озвучка разбора
     return true;
   }
 
@@ -151,9 +153,10 @@ export class Quiz {
 
   hintText() {
     const q = this.q;
-    if (q.type === 'single') return 'Бір жауапты таңдаңыз.';
-    if (q.type === 'multi') return `${this.need()} жауапты таңдаңыз.`;
-    return 'Сол жақтағы жолды таңдап, оған сәйкес жауапты басыңыз.';
+    const tip = this.hintRef ? ` Кеңес: ${this.hintRef}.` : '';
+    if (q.type === 'single') return 'Бір жауапты таңдаңыз.' + tip;
+    if (q.type === 'multi') return `${this.need()} жауапты таңдаңыз.` + tip;
+    return 'Сол жақтағы жолды таңдап, оған сәйкес жауапты басыңыз.' + tip;
   }
 
   /** Раскладка при заданном кегле fs; compact — минимальные размеры кнопок (последняя попытка). */
@@ -310,8 +313,11 @@ export class Quiz {
 
     // заголовок и кнопка закрытия
     setFont(ctx, 9, true);
-    const title = this.title + (this.index ? ` · ${this.index}/${this.total}` : '');
-    drawText(ctx, fitText(ctx, title, L.title.w), L.title.x, L.title.y, { size: 9, bold: true, color: PAL.gold });
+    const baseTitle = this.title + (this.index ? ` · ${this.index}/${this.total}` : '');
+    // купленный «Кітап кеңесі»: пока вопрос не отвечен, в заголовке — страница учебника
+    const tipOn = this.hintRef && this.phase === 'ask';
+    const title = tipOn ? `Кеңес: ${this.hintRef}` : baseTitle;
+    drawText(ctx, fitText(ctx, title, L.title.w), L.title.x, L.title.y, { size: 9, bold: true, color: tipOn ? PAL.green : PAL.gold });
     drawButton(ctx, L.close, false, PAL.cream);
     drawIcon(ctx, ICON_CROSS, L.close.x + 8, L.close.y + 7, PAL.ink);
     ctx.fillStyle = PAL.panelLight;
